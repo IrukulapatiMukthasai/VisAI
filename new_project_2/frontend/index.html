@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisAI — Agentic Visa Compliance Engine | Verify Before You Trust</title>
+  <meta name="description"
+    content="Evidence-first AI platform for visa compliance. Combines official document retrieval with dual-agent verification to eliminate hallucinations.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script src="js/main.js"></script>
+  <script>
+    (async function () {
+      await window.requireAuth?.('login.html');
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-icon">
+          <!-- Shield + AI Nodes + Document Checkmark SVG -->
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3L5 7.5V14.5C5 21.2 9.7 27.4 16 29C22.3 27.4 27 21.2 27 14.5V7.5L16 3Z" stroke="#00f0ff"
+              stroke-width="2" stroke-linejoin="round" fill="rgba(0, 240, 255, 0.08)" />
+            <circle cx="16" cy="11" r="2.2" fill="#38bdf8" />
+            <circle cx="11" cy="17" r="1.8" fill="#00f0ff" />
+            <circle cx="21" cy="17" r="1.8" fill="#00f0ff" />
+            <path d="M16 11L11 17M16 11L21 17M11 17L16 22M21 17L16 22" stroke="#38bdf8" stroke-width="1.2"
+              stroke-linecap="round" />
+            <path d="M14 16.5L15.5 18L19 14.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">VISAI <span>●</span></div>
+          <div class="brand-subtitle">Agentic Visa Compliance Engine</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="assistant.html" class="nav-link">Assistant</a></li>
+        <li><a href="evidence.html" class="nav-link admin-only-link" hidden>Evidence</a></li>
+        <li><a href="audit.html" class="nav-link admin-only-link" hidden>Audit</a></li>
+        <li><a href="security.html" class="nav-link admin-only-link" hidden>Security</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="status-pill" title="System Status">
+          <span class="status-dot"></span>
+          <span>System Online</span>
+        </div>
+        <a href="login.html" class="btn btn-secondary btn-sm">
+          Login
+        </a>
+        <a href="assistant.html" class="btn btn-primary btn-sm">
+          Launch Assistant
+        </a>
+        <button class="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <!-- Left Hero Content -->
+        <div class="hero-content">
+          <div class="hero-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            Evidence-first AI for visa compliance
+          </div>
+
+          <h1 class="hero-title">
+            AI Answers Are Easy.<br>
+            <span class="gradient-text">Verified Answers Are Hard.</span>
+          </h1>
+
+          <p class="hero-subtext">
+            VisAI combines official regulatory evidence retrieval and dual-agent verification to provide traceable,
+            source-backed visa compliance information for international students and universities.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="assistant.html" class="btn btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              Try VisAI
+            </a>
+            <a href="login.html" class="btn btn-secondary btn-lg">
+              Login
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="trust-badges">
+            <div class="trust-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              Evidence First
+            </div>
+            <div class="trust-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="8.5" cy="7" r="4" />
+                <line x1="20" y1="8" x2="20" y2="14" />
+                <line x1="23" y1="11" x2="17" y2="11" />
+              </svg>
+              Dual-Agent Verification
+            </div>
+            <div class="trust-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="m4.93 4.93 4.24 4.24" />
+                <path d="m14.83 9.17 4.24-4.24" />
+                <path d="m14.83 14.83 4.24 4.24" />
+                <path d="m9.17 14.83-4.24 4.24" />
+              </svg>
+              Source Traceability
+            </div>
+            <div class="trust-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              Fail-Safe Responses
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero: Animated Architecture Pipeline Visualization -->
+        <div class="hero-visual-card">
+          <div class="visual-header">
+            <div class="visual-title">
+              <span class="status-dot"></span>
+              Agentic Verification Architecture
+            </div>
+            <span class="badge badge-cyan">Live Pipeline</span>
+          </div>
+
+          <div class="pipeline-diagram">
+            <!-- Node 1: User Question -->
+            <div class="pipeline-node node-user">
+              <div class="node-left">
+                <div class="node-icon">💬</div>
+                <div class="node-text">
+                  <span class="node-name">USER QUESTION</span>
+                  <span class="node-role">Natural Language Ingestion</span>
+                </div>
+              </div>
+              <span class="node-badge badge-blue">Intake</span>
+            </div>
+
+            <div class="pipeline-connector"></div>
+
+            <!-- Node 2: Document Search -->
+            <div class="pipeline-node node-search">
+              <div class="node-left">
+                <div class="node-icon">🔍</div>
+                <div class="node-text">
+                  <span class="node-name">DOCUMENT SEARCH</span>
+                  <span class="node-role">8 CFR § 214.2 & SEVP Database</span>
+                </div>
+              </div>
+              <span class="node-badge badge-cyan">Indexed</span>
+            </div>
+
+            <div class="pipeline-connector"></div>
+
+            <!-- Node 3: Evidence Retrieval -->
+            <div class="pipeline-node node-search">
+              <div class="node-left">
+                <div class="node-icon">📑</div>
+                <div class="node-text">
+                  <span class="node-name">EVIDENCE RETRIEVAL</span>
+                  <span class="node-role">Authoritative Chunk & SHA-256</span>
+                </div>
+              </div>
+              <span class="node-badge badge-cyan">Grounding</span>
+            </div>
+
+            <div class="pipeline-connector"></div>
+
+            <!-- Node 4: Agent 1 Drafter -->
+            <div class="pipeline-node node-agent1">
+              <div class="node-left">
+                <div class="node-icon">✦</div>
+                <div class="node-text">
+                  <span class="node-name">AGENT 1 — DRAFTER</span>
+                  <span class="node-role">Synthesizes candidate claim</span>
+                </div>
+              </div>
+              <span class="node-badge" style="background: rgba(139, 92, 246, 0.2); color: #c4b5fd;">Drafting</span>
+            </div>
+
+            <div class="pipeline-connector"></div>
+
+            <!-- Node 5: Agent 2 Verifier -->
+            <div class="pipeline-node node-agent2">
+              <div class="node-left">
+                <div class="node-icon">🛡</div>
+                <div class="node-text">
+                  <span class="node-name">AGENT 2 — VERIFIER</span>
+                  <span class="node-role">Independent claim cross-check</span>
+                </div>
+              </div>
+              <span class="node-badge" style="background: rgba(245, 158, 11, 0.2); color: #fde047;">Adversarial</span>
+            </div>
+
+            <div class="pipeline-connector"></div>
+
+            <!-- Node 6: Verified Response -->
+            <div class="pipeline-node node-verified">
+              <div class="node-left">
+                <div class="node-icon">✓</div>
+                <div class="node-text">
+                  <span class="node-name" style="color: #34d399;">VERIFIED RESPONSE</span>
+                  <span class="node-role">Traceable citation released</span>
+                </div>
+              </div>
+              <span class="node-badge badge-verified">Approved</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROBLEM SECTION ==================== -->
+  <section class="section" style="background: rgba(8, 13, 28, 0.5);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Systemic Vulnerabilities</div>
+        <h2 class="section-title">Why Traditional AI Isn't Enough</h2>
+        <p class="section-description">
+          A single hallucinated statement about immigration rules can jeopardize a student's legal status, leading to
+          deportation, visa revocation, or lifetime inadmissibility.
+        </p>
+      </div>
+
+      <div class="problem-grid">
+        <!-- Card 1 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrapper">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </div>
+          <h3>AI Hallucinations</h3>
+          <p>
+            Generic AI systems generate persuasive answers that sound authoritative but are not substantiated by federal
+            statutory codes or official USCIS memoranda.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrapper">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <line x1="3" y1="9" x2="21" y2="9" />
+              <line x1="9" y1="21" x2="9" y2="9" />
+            </svg>
+          </div>
+          <h3>Complex Regulations</h3>
+          <p>
+            Visa statutes are dense, interconnected, and full of subtle exceptions. Misunderstanding the difference
+            between CPT vs. OPT or term vs. recess hours can violate status.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="problem-card">
+          <div class="problem-icon-wrapper">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              <line x1="11" y1="8" x2="11" y2="8" />
+            </svg>
+          </div>
+          <h3>Lack of Traceability</h3>
+          <p>
+            Standard LLMs rarely provide page-level citations. Students and DSO compliance officers cannot inspect the
+            primary authority that produced the advice.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOLUTION SECTION ==================== -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">The VisAI Framework</div>
+        <h2 class="section-title">Meet VisAI</h2>
+        <p class="section-description">
+          VisAI is engineered around evidence retrieval, response generation, independent verification, and transparent
+          source tracing.
+        </p>
+      </div>
+
+      <div class="solution-grid">
+        <!-- 01 Retrieve -->
+        <div class="solution-card">
+          <div class="solution-step-number">01</div>
+          <h3>Retrieve</h3>
+          <p>
+            Extract relevant regulatory passages from stored official documents (8 CFR § 214.2, SEVP guidelines, and
+            USCIS manuals) using cryptographic vector indexing.
+          </p>
+        </div>
+
+        <!-- 02 Draft -->
+        <div class="solution-card">
+          <div class="solution-step-number">02</div>
+          <h3>Draft</h3>
+          <p>
+            <strong>Agent 01 (Drafter)</strong> synthesizes a concise candidate response strictly restricted to the
+            semantic boundaries of retrieved official evidence.
+          </p>
+        </div>
+
+        <!-- 03 Verify -->
+        <div class="solution-card">
+          <div class="solution-step-number">03</div>
+          <h3>Verify</h3>
+          <p>
+            <strong>Agent 02 (Verifier)</strong> acts as an independent adversarial auditor, checking every assertion
+            against statutory rules before any text is released.
+          </p>
+        </div>
+
+        <!-- 04 Release -->
+        <div class="solution-card">
+          <div class="solution-step-number">04</div>
+          <h3>Release</h3>
+          <p>
+            Deliver verified responses backed by page-level citations. If evidence is insufficient or policy prohibits
+            the act, the response is safely blocked.
+          </p>
+        </div>
+      </div>
+
+      <!-- Legal / Safety Notice -->
+      <div class="legal-notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <div class="legal-notice-content">
+          <h4>Authoritative Compliance Disclaimer</h4>
+          <p>
+            VisAI provides information based on its available source documents and is not a substitute for advice from a
+            qualified immigration attorney or official immigration authority. Important immigration decisions should be
+            verified with authoritative sources.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-title">VISAI <span>●</span></div>
+          <div class="footer-tagline">Verify Before You Trust.</div>
+          <p class="footer-supporting">
+            Evidence-first AI for visa compliance. Built for university international offices and global scholars.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="assistant.html">Assistant</a></li>
+            <li><a class="admin-only-link" href="evidence.html" hidden>Evidence Library</a></li>
+            <li><a class="admin-only-link" href="audit.html" hidden>Audit Dashboard</a></li>
+            <li><a class="admin-only-link" href="security.html" hidden>Security</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Technology</h4>
+          <ul class="footer-links">
+            <li><a href="#">HTML5 & CSS3</a></li>
+            <li><a href="#">Vanilla JavaScript</a></li>
+            <li><a href="#">Node.js & Express</a></li>
+            <li><a href="#">MongoDB Atlas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Compliance</h4>
+          <ul class="footer-links">
+            <li><a class="admin-only-link" href="security.html" hidden>Zero Hallucination Policy</a></li>
+            <li><a class="admin-only-link" href="evidence.html" hidden>8 CFR § 214.2(f)</a></li>
+            <li><a href="about.html">About Team</a></li>
+            <li><a href="about.html">Legal Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 VisAI — Agentic Visa Compliance Engine. All rights reserved.</div>
+        <div style="display: flex; gap: 16px;">
+          <span style="color: #34d399;">● Dual-Agent Pipeline Active</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

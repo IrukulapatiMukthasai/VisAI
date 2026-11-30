@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | VisAI</title>
+    <meta name="description" content="Create a VisAI account and access the visa compliance home workspace.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <script>
+        (function () {
+            if (localStorage.getItem('visaiUser')) {
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
+</head>
+
+<body class="auth-body">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="brand" aria-label="VisAI home">
+                <div class="brand-logo-icon">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 3L5 7.5V14.5C5 21.2 9.7 27.4 16 29C22.3 27.4 27 21.2 27 14.5V7.5L16 3Z"
+                            stroke="#00f0ff" stroke-width="2" stroke-linejoin="round" fill="rgba(0, 240, 255, 0.08)" />
+                        <circle cx="16" cy="11" r="2.2" fill="#38bdf8" />
+                        <circle cx="11" cy="17" r="1.8" fill="#00f0ff" />
+                        <circle cx="21" cy="17" r="1.8" fill="#00f0ff" />
+                        <path d="M16 11L11 17M16 11L21 17M11 17L16 22M21 17L16 22" stroke="#38bdf8" stroke-width="1.2"
+                            stroke-linecap="round" />
+                        <path d="M14 16.5L15.5 18L19 14.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title">VISAI <span>●</span></div>
+                    <div class="brand-subtitle">Agentic Visa Compliance Engine</div>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <a href="index.html" class="btn btn-ghost btn-sm">Home</a>
+                <a href="login.html" class="btn btn-primary btn-sm">Sign in</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-shell">
+        <section class="auth-panel auth-panel-left">
+            <div class="auth-status">
+                <span class="status-dot"></span>
+                Create your access profile
+            </div>
+
+            <h1>Build your compliance account and start with the home workspace.</h1>
+            <p class="auth-lead">
+                Register your account to unlock the VisAI home dashboard, evidence library, compliance assistant, and
+                multilingual visa workflows.
+            </p>
+
+            <ul class="auth-points">
+                <li>Open the home page and navigate to any feature with a single click</li>
+                <li>Use the assistant with official evidence-backed answers</li>
+                <li>Choose a language and keep replies in that language only</li>
+            </ul>
+        </section>
+
+        <section class="auth-panel auth-panel-right">
+            <div class="auth-card">
+                <div class="auth-card-header">
+                    <span class="badge badge-cyan">New account</span>
+                    <h2>Create account</h2>
+                    <p>Register to continue to the VisAI home page.</p>
+                </div>
+
+                <form id="registerForm" class="auth-form" novalidate>
+                    <label for="registerAccountType">Account type</label>
+                    <select id="registerAccountType" name="accountType">
+                        <option value="user">Standard user</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+
+                    <label for="fullName">Full name</label>
+                    <input id="fullName" name="fullName" type="text" placeholder="Your full name" required>
+
+                    <label for="registerEmail">Work email</label>
+                    <input id="registerEmail" name="registerEmail" type="email" placeholder="you@university.edu"
+                        required>
+
+                    <label for="registerPassword">Password</label>
+                    <input id="registerPassword" name="registerPassword" type="password"
+                        placeholder="Create a strong password" required>
+
+                    <label for="confirmPassword">Confirm password</label>
+                    <input id="confirmPassword" name="confirmPassword" type="password"
+                        placeholder="Re-enter your password" required>
+
+                    <button type="submit" class="btn btn-primary btn-lg auth-submit">Register account</button>
+                </form>
+
+                <p class="auth-footer">
+                    Already have an account?
+                    <a href="login.html">Sign in</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('registerForm');
+            if (!form) return;
+
+            const showStatus = (message, type = 'info') => {
+                if (window.showToast) {
+                    window.showToast(message, type);
+                    return;
+                }
+                alert(message);
+            };
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const fullName = document.getElementById('fullName').value.trim();
+                const email = document.getElementById('registerEmail').value.trim();
+                const accountType = document.getElementById('registerAccountType').value;
+                const password = document.getElementById('registerPassword').value.trim();
+                const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+                if (!fullName || !email || !password || !confirmPassword) {
+                    showStatus('Please complete all fields.', 'error');
+                    return;
+                }
+
+                if (!email.includes('@') || !email.includes('.')) {
+                    showStatus('Please enter a valid email address.', 'error');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showStatus('Password must be at least 6 characters long.', 'error');
+                    return;
+                }
+
+                if (password !== confirmPassword) {
+                    showStatus('Passwords do not match.', 'error');
+                    return;
+                }
+
+                const safeName = fullName.replace(/[._-]/g, ' ').replace(/\s+/g, ' ').trim();
+                const apiBase = window.getApiBase ? window.getApiBase() : '';
+
+                fetch(`${apiBase}/api/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: safeName,
+                        email,
+                        password,
+                        accountType
+                    })
+                })
+                    .then(async (response) => {
+                        const data = await response.json();
+                        if (!response.ok) {
+                            throw new Error(data.error || 'Registration failed.');
+                        }
+
+                        localStorage.setItem('visaiUser', JSON.stringify({
+                            ...data.user,
+                            loggedInAt: new Date().toISOString()
+                        }));
+                        localStorage.setItem('visaiToken', data.token || '');
+
+                        showStatus('Account created successfully. Redirecting to home...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 500);
+                    })
+                    .catch((error) => {
+                        showStatus(error.message || 'Unable to register your account right now.', 'error');
+                    });
+            });
+        });
+    </script>
+</body>
+
+</html>

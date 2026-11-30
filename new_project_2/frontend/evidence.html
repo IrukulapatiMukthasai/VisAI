@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisAI Evidence — Official Knowledge Base</title>
+  <meta name="description"
+    content="Authoritative knowledge base repository for visa regulations, statutory texts, and policy memos.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script src="js/main.js"></script>
+  <style>html.admin-page-pending body { visibility: hidden; }</style>
+  <script>
+    document.documentElement.classList.add('admin-page-pending');
+  </script>
+  <script>
+    window.adminPageAccess = window.requireAdmin();
+  </script>
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3L5 7.5V14.5C5 21.2 9.7 27.4 16 29C22.3 27.4 27 21.2 27 14.5V7.5L16 3Z" stroke="#00f0ff"
+              stroke-width="2" stroke-linejoin="round" fill="rgba(0, 240, 255, 0.08)" />
+            <circle cx="16" cy="11" r="2.2" fill="#38bdf8" />
+            <circle cx="11" cy="17" r="1.8" fill="#00f0ff" />
+            <circle cx="21" cy="17" r="1.8" fill="#00f0ff" />
+            <path d="M16 11L11 17M16 11L21 17M11 17L16 22M21 17L16 22" stroke="#38bdf8" stroke-width="1.2"
+              stroke-linecap="round" />
+            <path d="M14 16.5L15.5 18L19 14.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">VISAI <span>●</span></div>
+          <div class="brand-subtitle">Agentic Visa Compliance Engine</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="assistant.html" class="nav-link">Assistant</a></li>
+        <li><a href="evidence.html" class="nav-link admin-only-link active" hidden>Evidence</a></li>
+        <li><a href="audit.html" class="nav-link admin-only-link" hidden>Audit</a></li>
+        <li><a href="security.html" class="nav-link admin-only-link" hidden>Security</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="status-pill" title="System Status">
+          <span class="status-dot"></span>
+          <span>System Online</span>
+        </div>
+        <a href="assistant.html" class="btn btn-primary btn-sm">Launch Assistant</a>
+        <button class="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="workspace-page">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="workspace-header">
+        <div class="workspace-title-group">
+          <h1>
+            OFFICIAL KNOWLEDGE BASE
+            <span class="badge badge-verified" style="font-size: 0.75rem; vertical-align: middle;">Verified
+              Corpus</span>
+          </h1>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 6px;">
+            The primary grounding sources referenced by Agent 01 (Drafter) and audited by Agent 02 (Verifier).
+          </p>
+        </div>
+
+        <button class="btn btn-primary btn-sm" id="uploadDocBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Upload Document
+        </button>
+      </div>
+
+      <!-- Filter / Search Bar -->
+      <div class="card" style="margin-bottom: 24px; padding: 18px 24px;">
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+          <div style="display: flex; gap: 12px; flex: 1; min-width: 280px;">
+            <input type="text" class="chat-input" id="docSearchInput"
+              placeholder="Search documents by title, keyword, or authority..."
+              style="height: 42px; font-size: 0.88rem;">
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <label for="categoryFilter"
+              style="font-size: 0.82rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Filter:</label>
+            <select id="categoryFilter"
+              style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 8px 14px; font-size: 0.85rem; color: var(--text-primary); outline: none;">
+              <option value="all">All Jurisdictions & Categories</option>
+              <option value="United States">🇺🇸 United States (USCIS / DHS)</option>
+              <option value="United Kingdom">🇬🇧 United Kingdom (UKVI)</option>
+              <option value="Canada">🇨🇦 Canada (IRCC)</option>
+              <option value="Australia">🇦🇺 Australia (Home Affairs)</option>
+              <option value="Federal Regulations">Federal Regulations</option>
+              <option value="Policy Guidance">Policy Guidance</option>
+              <option value="Caseworker Guidance">Caseworker Guidance</option>
+              <option value="Operational Instructions">Operational Instructions</option>
+              <option value="Visa Conditions">Visa Conditions</option>
+              <option value="Filing Guidelines">Filing Guidelines</option>
+              <option value="Academic Classification">Academic Classification</option>
+              <option value="Port of Entry Guidance">Port of Entry Guidance</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents Table Card -->
+      <div class="data-table-card">
+        <div class="table-header-bar">
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">
+            Authoritative Indexed Corpus
+          </div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">
+            Cryptographic SHA-256 Hashing Enforced
+          </div>
+        </div>
+
+        <table class="compliance-table">
+          <thead>
+            <tr>
+              <th>Document Name</th>
+              <th>Authoritative Source</th>
+              <th>Category</th>
+              <th>Pages</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="documentsTableBody">
+            <!-- Dynamically populated by evidence.js -->
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 30px; color: #64748b;">
+                Loading official knowledge base...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Legal / Regulatory Grounding Box -->
+      <div class="legal-notice" style="margin-top: 30px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <div class="legal-notice-content">
+          <h4>Authoritative Source Ingestion Guarantee</h4>
+          <p>
+            VisAI only ingests verified government publications, the Code of Federal Regulations, USCIS policy manuals,
+            and ICE/SEVP guidance. Each document is chunked, hashed, and indexed into the vector store. Queries
+            requiring information absent from this repository are explicitly refused.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== UPLOAD DOCUMENT MODAL ==================== -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          Index Official Regulatory Document
+        </div>
+        <button class="modal-close-btn" id="uploadModalClose">&times;</button>
+      </div>
+
+      <form id="uploadForm">
+        <div class="modal-body">
+          <!-- Official PDF File Input -->
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--accent-cyan);">
+              Official PDF File (Optional File Upload)
+            </label>
+            <input type="file" class="chat-input" id="uploadDocFile" accept=".pdf,application/pdf"
+              style="height: 44px; padding-top: 8px;">
+            <span style="font-size: 0.72rem; color: #64748b;">Upload an official PDF to trigger page-by-page text
+              extraction, chunking, and vector embedding.</span>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">
+              Document Title
+            </label>
+            <input type="text" class="chat-input" id="uploadDocName"
+              placeholder="e.g., SEVP Broadcast Message 2026-04.pdf" style="height: 44px;" required>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">
+              Authoritative Agency / Publisher
+            </label>
+            <input type="text" class="chat-input" id="uploadDocSource"
+              placeholder="e.g., U.S. Immigration and Customs Enforcement (ICE)" style="height: 44px;" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">
+                Regulatory Category
+              </label>
+              <select id="uploadDocCategory"
+                style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 11px 14px; font-size: 0.85rem; color: var(--text-primary); outline: none;">
+                <option value="Policy Guidance">Policy Guidance</option>
+                <option value="Federal Regulations">Federal Regulations</option>
+                <option value="Filing Guidelines">Filing Guidelines</option>
+                <option value="Operational Bulletin">Operational Bulletin</option>
+              </select>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted);">
+                Page Count
+              </label>
+              <input type="number" class="chat-input" id="uploadDocPages" placeholder="e.g., 28" min="1"
+                style="height: 44px;" value="24">
+            </div>
+          </div>
+
+          <div
+            style="background: rgba(0, 240, 255, 0.05); border: 1px dashed rgba(0, 240, 255, 0.3); border-radius: var(--radius-sm); padding: 18px; text-align: center;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2"
+              style="margin-bottom: 6px;">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+            <p style="font-size: 0.85rem; color: #e2e8f0; font-weight: 600;">Automated Vector Indexing Pipeline</p>
+            <p style="font-size: 0.75rem; color: #64748b;">SHA-256 integrity digest will be automatically generated upon
+              indexing.</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            Verify & Index Document
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Document Excerpt Inspection Modal -->
+  <div class="modal-overlay" id="docModalOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Document Excerpt Inspector
+        </div>
+        <button class="modal-close-btn"
+          onclick="document.getElementById('docModalOverlay').classList.remove('active')">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="doc-info-grid">
+          <div class="doc-info-item">
+            <span class="doc-info-label">Title</span>
+            <span class="doc-info-val" id="modalDocName">8 CFR § 214.2(f)</span>
+          </div>
+          <div class="doc-info-item">
+            <span class="doc-info-label">Details</span>
+            <span class="doc-info-val" id="modalDocPage">Official Document</span>
+          </div>
+          <div class="doc-info-item">
+            <span class="doc-info-label">Status</span>
+            <span class="badge badge-verified" style="width: fit-content;">Active in Vector Index</span>
+          </div>
+        </div>
+
+        <div id="modalDocPassage">
+          <!-- Populated dynamically by inspectDocument() in evidence.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/evidence.js"></script>
+</body>
+
+</html>

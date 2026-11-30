@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisAI Assistant — Dual-Agent Compliance Engine</title>
+  <meta name="description"
+    content="Interactive AI assistant for visa compliance with real-time audit streaming and dual-agent verification.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script src="js/main.js"></script>
+  <script>
+    (async function () {
+      await window.requireAuth?.('login.html');
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3L5 7.5V14.5C5 21.2 9.7 27.4 16 29C22.3 27.4 27 21.2 27 14.5V7.5L16 3Z" stroke="#00f0ff"
+              stroke-width="2" stroke-linejoin="round" fill="rgba(0, 240, 255, 0.08)" />
+            <circle cx="16" cy="11" r="2.2" fill="#38bdf8" />
+            <circle cx="11" cy="17" r="1.8" fill="#00f0ff" />
+            <circle cx="21" cy="17" r="1.8" fill="#00f0ff" />
+            <path d="M16 11L11 17M16 11L21 17M11 17L16 22M21 17L16 22" stroke="#38bdf8" stroke-width="1.2"
+              stroke-linecap="round" />
+            <path d="M14 16.5L15.5 18L19 14.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">VISAI <span>●</span></div>
+          <div class="brand-subtitle">Agentic Visa Compliance Engine</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="assistant.html" class="nav-link active">Assistant</a></li>
+        <li><a href="evidence.html" class="nav-link admin-only-link" hidden>Evidence</a></li>
+        <li><a href="audit.html" class="nav-link admin-only-link" hidden>Audit</a></li>
+        <li><a href="security.html" class="nav-link admin-only-link" hidden>Security</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline-cyan btn-sm" id="chatsDrawerOpenBtn"
+          title="View Recent Chats History" style="padding: 4px 10px; font-size: 0.75rem;">
+          ☰ History
+        </button>
+        <button type="button" class="btn btn-outline-cyan btn-sm" id="themeToggleBtn" title="Toggle Light / Dark Theme"
+          style="padding: 4px 8px; font-size: 0.85rem;">
+          🌓
+        </button>
+        <button type="button" class="btn btn-outline-cyan btn-sm" id="settingsModalBtn" title="User Settings"
+          style="padding: 4px 8px; font-size: 0.85rem;">
+          ⚙
+        </button>
+        <div class="status-pill" title="Real-time Node Status">
+          <span class="status-dot"></span>
+          <span>System Online</span>
+        </div>
+        <button class="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="workspace-page">
+    <div class="container">
+
+      <!-- Workspace Top Metadata -->
+      <div class="workspace-header">
+        <div class="workspace-title-group">
+          <h1>
+            VISAI ASSISTANT
+            <span class="badge badge-cyan" style="font-size: 0.75rem; vertical-align: middle;">Engine v2.4</span>
+          </h1>
+        </div>
+
+        <div class="workspace-meta">
+          <!-- Multilingual Voice & Chat Selector -->
+          <div class="language-picker-wrap" title="Select Response & Voice Recognition Language">
+            <span class="lang-label">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                </path>
+              </svg>
+            </span>
+            <select id="languageSelect" class="language-dropdown" aria-label="Select Voice and Response Language">
+              <option value="en-IN">🌐 English</option>
+              <option value="te-IN">తెలుగు (Telugu)</option>
+              <option value="hi-IN">हिन्दी (Hindi)</option>
+              <option value="ta-IN">தமிழ் (Tamil)</option>
+              <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+              <option value="ml-IN">മലയാളം (Malayalam)</option>
+            </select>
+          </div>
+
+          <div class="workspace-meta-item">
+            <span style="color: var(--accent-cyan);">●</span> Dual-Agent Active
+          </div>
+          <div class="workspace-meta-item">
+            <span style="color: #10b981;">●</span> 8 CFR § 214.2 Vector Sync
+          </div>
+          <div class="workspace-meta-item">
+            <span class="status-pill" style="padding: 4px 10px; font-size: 0.72rem;">● SYSTEM ONLINE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compliance Jurisdiction & Dynamic Visa Selector Bar -->
+      <div class="compliance-controls-bar">
+        <div class="controls-left-group">
+          <!-- Country Selector -->
+          <div class="selector-wrapper" title="Select Country Jurisdiction">
+            <span class="selector-label">🌍 Country:</span>
+            <select id="countrySelect" class="selector-dropdown" aria-label="Select Country">
+              <option value="ALL">🌐 All (Auto-Detect)</option>
+              <option value="US" selected>🇺🇸 United States (USCIS)</option>
+              <option value="GB">🇬🇧 United Kingdom (UKVI)</option>
+              <option value="CA">🇨🇦 Canada (IRCC)</option>
+              <option value="AU">🇦🇺 Australia (Home Affairs)</option>
+              <option value="DE">🇩🇪 Germany (AufenthG)</option>
+              <option value="NZ">🇳🇿 New Zealand (INZ)</option>
+              <option value="IE">🇮🇪 Ireland (ISD)</option>
+            </select>
+          </div>
+
+          <!-- Dynamic Visa Type Dropdown -->
+          <div class="selector-wrapper" title="Select Visa Category">
+            <span class="selector-label">📋 Visa Type:</span>
+            <select id="visaTypeSelect" class="selector-dropdown" aria-label="Select Visa Type">
+              <option value="ALL">All Visa Types</option>
+              <option value="F-1">F-1 Academic Student</option>
+              <option value="OPT">Post-Completion OPT</option>
+              <option value="STEM_OPT">STEM OPT Extension (24-Mo)</option>
+              <option value="CPT">Curricular Practical Training (CPT)</option>
+              <option value="H-1B">H-1B Specialty Occupation</option>
+              <option value="J-1">J-1 Exchange Visitor</option>
+              <option value="B-1/B-2">B-1/B-2 Visitor / Business</option>
+              <option value="O-1">O-1 Extraordinary Ability</option>
+            </select>
+          </div>
+
+          <!-- Chat Mode (Normal vs Temporary) -->
+          <div class="chat-mode-group" title="Toggle normal saved chats vs incognito temporary chat">
+            <button type="button" class="mode-toggle-btn active" id="modeNormalBtn"
+              title="Conversations are saved to history">
+              Normal
+            </button>
+            <button type="button" class="mode-toggle-btn temp-mode" id="modeTempBtn"
+              title="Incognito mode: messages not saved">
+              ⚡ Temporary
+            </button>
+          </div>
+        </div>
+
+        <div class="controls-right-group">
+          <button type="button" id="newChatBtn" class="btn btn-outline-cyan btn-sm"
+            style="padding: 6px 14px; font-size: 0.78rem;" title="Start a brand new conversation session">
+            + New Chat
+          </button>
+        </div>
+      </div>
+
+      <!-- Temporary Mode Alert Banner -->
+      <div class="temporary-banner" id="temporaryBanner" style="display: none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span><strong>Temporary Chat Active:</strong> Messages in this session will not be saved to your conversation
+          history.</span>
+      </div>
+
+      <!-- University Email Inquiry Templates Bar -->
+      <div class="email-pills-container" style="border-radius: var(--radius-md); margin-bottom: 16px;">
+        <div
+          style="font-size: 0.76rem; color: #c4b5fd; font-weight: 700; display: flex; align-items: center; gap: 6px; margin-right: 6px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Draft University Email:</span>
+        </div>
+        <button type="button" class="email-pill-btn" data-topic="cpt">CPT Application</button>
+        <button type="button" class="email-pill-btn" data-topic="opt">OPT Inquiry</button>
+        <button type="button" class="email-pill-btn" data-topic="stem">STEM OPT 24-Mo</button>
+        <button type="button" class="email-pill-btn" data-topic="travel">Travel Signature</button>
+        <button type="button" class="email-pill-btn" data-topic="rcl">Reduced Course Load</button>
+        <button type="button" class="email-pill-btn" data-topic="extension">Program Extension</button>
+        <button type="button" class="email-pill-btn" data-topic="ssn">SSN Support Letter</button>
+        <button type="button" class="email-pill-btn" data-topic="verification">Status Verification</button>
+      </div>
+
+      <!-- Demo Mode Quick Questions Bar for Hackathon Judges -->
+      <div class="demo-mode-bar">
+        <div class="demo-mode-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="5 3 19 12 5 21 5 3" />
+          </svg>
+          Demo Mode (One-Click)
+        </div>
+        <div class="demo-questions-pills">
+          <button type="button" class="demo-question-btn" data-question="Can I work 25 hours this week on my F-1 visa?">
+            Can I work 25 hours this week?
+          </button>
+          <button type="button" class="demo-question-btn btn-flagged"
+            data-question="Can I work off-campus without authorization if paid in cash?">
+            ⚠ Work off-campus without authorization? (Fail-Safe)
+          </button>
+          <button type="button" class="demo-question-btn"
+            data-question="What are the eligibility criteria for a 24-month STEM OPT extension?">
+            STEM OPT eligibility requirements?
+          </button>
+          <button type="button" class="demo-question-btn" data-question="Can I travel while my application is pending?">
+            Can I travel while OPT is pending?
+          </button>
+          <button type="button" class="demo-question-btn"
+            data-question="What happens if my enrollment status changes or I drop below full time?">
+            Drop below full-time enrollment?
+          </button>
+          <button type="button" class="demo-question-btn"
+            data-question="What are the allowed work hours during term time for a UK student visa?">
+            🇬🇧 UK: Term-time work limit
+          </button>
+          <button type="button" class="demo-question-btn"
+            data-question="Can international students work off-campus in Canada on a study permit?">
+            🇨🇦 Canada: Off-campus work
+          </button>
+          <button type="button" class="demo-question-btn"
+            data-question="What is condition 8105 work limit for Australia student visa 500?">
+            🇦🇺 Australia: Condition 8105 cap
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual-Column Workspace Layout -->
+      <div class="workspace-grid">
+
+        <!-- ==================== LEFT COLUMN: CHAT INTERFACE ==================== -->
+        <div class="chat-card">
+          <div class="chat-header">
+            <div class="chat-header-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>AI Compliance Workspace</span>
+            </div>
+            <div class="chat-header-actions" style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-verified">Zero Hallucination Guard</span>
+              <button type="button" id="clearChatBtn" class="btn btn-outline-cyan btn-sm"
+                style="padding: 4px 10px; font-size: 0.72rem;" title="Start a fresh conversation">
+                🗑 Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Message History Container -->
+          <div class="chat-messages" id="chatMessages">
+            <!-- Initial Chatbot Welcome Screen -->
+            <div class="chat-msg chat-msg-ai">
+              <div class="verified-response-box" style="border-color: var(--border-card);">
+                <div class="response-header"
+                  style="background: rgba(0, 240, 255, 0.08); border-color: var(--border-subtle);">
+                  <div class="response-badge" style="color: var(--accent-cyan);">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 16v-4" />
+                      <path d="M12 8h.01" />
+                    </svg>
+                    <span>VisAI Global Chatbot</span>
+                  </div>
+                  <div class="response-confidence">Instant AI • Dual-Agent Verified</div>
+                </div>
+                <div class="response-body">
+                  <strong>Hello! I am VisAI, your omniscient Visa Compliance Chatbot.</strong><br><br>
+                  You can ask me <strong>ANY question</strong> about student visas, work authorization, travel, visa
+                  interviews, taxes, status maintenance, or international rules across the US, UK, Canada, Australia,
+                  and Europe. Every answer is audited by <strong>Agent 02 (Verifier)</strong> against official
+                  immigration statutes.<br><br>
+                  <div style="font-size: 0.82rem; color: var(--accent-cyan); font-weight: 600; margin-bottom: 8px;">
+                    💡 Click any question below to test instantly:
+                  </div>
+                  <div class="starter-prompts-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin-top: 6px;">
+                    <button type="button" class="demo-question-btn"
+                      data-question="What are the rules for Curricular Practical Training (CPT) versus OPT?">
+                      💼 CPT vs OPT: Key Differences
+                    </button>
+                    <button type="button" class="demo-question-btn"
+                      data-question="How do I get a Social Security Number (SSN) as an F-1 student?">
+                      💳 SSN Application Process
+                    </button>
+                    <button type="button" class="demo-question-btn"
+                      data-question="What documents are required for an F-1 visa interview at the embassy?">
+                      📝 Visa Interview Checklist & Tips
+                    </button>
+                    <button type="button" class="demo-question-btn"
+                      data-question="Can I invest in U.S. stocks or crypto on an F-1 visa?">
+                      📈 Investing in Stocks & Crypto on F-1
+                    </button>
+                    <button type="button" class="demo-question-btn"
+                      data-question="What is the Cap-Gap extension and how do I transition from F-1 to H-1B?">
+                      🔄 Cap-Gap & H-1B Transition
+                    </button>
+                    <button type="button" class="demo-question-btn"
+                      data-question="Can my spouse work in the US on an F-2 visa or H-4 visa?">
+                      👥 Dependent Work: F-2 vs H-4
+                    </button>
+                    <button type="button" class="demo-question-btn"
+                      data-question="What are the tax filing rules for international students (Form 8843 & FICA)?">
+                      💰 Tax Filing & FICA Exemption
+                    </button>
+                    <button type="button" class="demo-question-btn"
+                      data-question="How does the UK Graduate Route 2-year post-study work visa work?">
+                      🇬🇧 UK Graduate Route (PSW)
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="msg-meta">
+                <span>VisAI Chatbot Online</span>
+                <span>•</span>
+                <span>Ready for Any Question</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Chat Form with Voice Microphone Button & Image Attachment -->
+          <div class="chat-input-area">
+            <!-- Image Attachment Preview Badge -->
+            <div class="image-preview-badge" id="imagePreviewBadge" style="display: none;">
+              <img id="imagePreviewThumb" class="image-preview-thumb" src="" alt="Attachment Preview">
+              <div class="image-preview-info">
+                <div id="imagePreviewName" style="font-weight:600;color:var(--accent-cyan);">document.png</div>
+                <div id="imagePreviewSize" style="color:var(--text-muted);font-size:0.7rem;">0 KB</div>
+              </div>
+              <button type="button" id="imagePreviewRemoveBtn" class="image-preview-remove"
+                title="Remove attachment">&times;</button>
+            </div>
+
+            <!-- Real-time Voice Live Audio Bubble -->
+            <div class="voice-live-bubble" id="voiceLiveBubble" style="display: none;">
+              <div class="voice-wave-anim">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <span class="voice-live-text" id="voiceLiveText">Listening...</span>
+            </div>
+
+            <form class="chat-form" id="chatForm" onsubmit="return false;">
+              <!-- File Attachment (Image/Document) Input -->
+              <input type="file" id="imageFileInput" accept="image/*,.pdf" style="display: none;">
+              <button type="button" class="chat-attachment-btn" id="chatAttachmentBtn" title="Attach Document or Image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                </svg>
+              </button>
+
+              <!-- Voice Command Button -->
+              <button type="button" class="voice-mic-btn" id="voiceMicBtn" title="Speak to VisAI (Voice Command)">
+                <span class="mic-pulse-ring"></span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </button>
+
+              <textarea class="chat-input" id="chatInput"
+                placeholder="Ask ANY visa question (F-1 rules, CPT/OPT, H-1B, Canada, UK, Australia, interview tips, taxes)..."
+                rows="1"></textarea>
+              <button type="submit" class="chat-submit-btn" aria-label="Send query">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ==================== RIGHT COLUMN: LIVE AUDIT & AGENTS ==================== -->
+        <div class="audit-sidebar">
+
+          <!-- Two Agent Cards (Drafter & Verifier) -->
+          <div class="agent-cards-row">
+            <!-- AGENT 01: DRAFTER -->
+            <div class="agent-widget" id="agent1Card">
+              <div class="agent-widget-header">
+                <span class="agent-name">✦ AGENT 01</span>
+                <span class="badge badge-cyan" style="font-size: 0.65rem;">DRAFTER</span>
+              </div>
+              <div class="agent-role">Candidate Drafter</div>
+              <div class="agent-desc">
+                Generates a candidate response from retrieved official evidence.
+              </div>
+              <div class="agent-status-row">
+                <span style="color: var(--text-muted);">STATUS</span>
+                <div class="agent-status-pill" id="agent1Status">
+                  <span class="status-dot" style="background: #64748b;"></span>
+                  <span>READY</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AGENT 02: VERIFIER -->
+            <div class="agent-widget" id="agent2Card">
+              <div class="agent-widget-header">
+                <span class="agent-name">🛡 AGENT 02</span>
+                <span class="badge badge-verified" style="font-size: 0.65rem;">VERIFIER</span>
+              </div>
+              <div class="agent-role">Adversarial Verifier</div>
+              <div class="agent-desc">
+                Checks generated claims against the original official evidence.
+              </div>
+              <div class="agent-status-row">
+                <span style="color: var(--text-muted);">STATUS</span>
+                <div class="agent-status-pill" id="agent2Status">
+                  <span class="status-dot" style="background: #64748b;"></span>
+                  <span>READY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LIVE AI AUDIT TERMINAL PANEL -->
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="terminal-title">
+                <span class="status-dot" style="width: 7px; height: 7px;"></span>
+                <span>LIVE AI AUDIT</span>
+              </div>
+              <div class="terminal-window-dots">
+                <span class="window-dot dot-red"></span>
+                <span class="window-dot dot-yellow"></span>
+                <span class="window-dot dot-green"></span>
+              </div>
+            </div>
+
+            <!-- Terminal Output Stream Body -->
+            <div class="terminal-body" id="terminalBody">
+              <div class="terminal-entry">
+                <span class="log-time">[SYSTEM]</span>
+                <span class="log-stage">STATUS</span>
+                <span class="log-passed">● SYSTEM ONLINE</span>
+              </div>
+              <div class="terminal-entry">
+                <span class="log-time">[SYSTEM]</span>
+                <span class="log-stage">KB_INDEX</span>
+                <span class="log-msg">Official Knowledge Base connected (8 CFR § 214.2 & SEVP guidance).</span>
+              </div>
+              <div class="terminal-entry">
+                <span class="log-time">[SYSTEM]</span>
+                <span class="log-stage">PIPELINE</span>
+                <span class="log-msg">Dual-agent validation loop initialized. Awaiting user query...</span>
+              </div>
+            </div>
+
+            <div class="terminal-footer">
+              <div style="font-family: var(--font-mono); font-size: 0.72rem;">
+                Streaming audit telemetry • <span style="color: #34d399;">Active</span>
+              </div>
+              <div class="terminal-actions">
+                <button class="terminal-btn" id="copyTerminalBtn">Copy Trail</button>
+                <button class="terminal-btn" id="clearTerminalBtn">Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- VISA INSIGHTS & STATS DEMO CARD -->
+          <div class="insights-card">
+            <div class="insights-header">
+              <div class="insights-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+                <span>Global Visa Insights</span>
+              </div>
+              <span class="insights-demo-tag">Illustrative Demo Data</span>
+            </div>
+            <div class="insights-body">
+              <div class="insights-metrics-grid">
+                <div class="insight-metric-box">
+                  <div class="metric-val">97.4%</div>
+                  <div class="metric-lbl">Avg Verifier Score</div>
+                </div>
+                <div class="insight-metric-box">
+                  <div class="metric-val">7</div>
+                  <div class="metric-lbl">Countries Synced</div>
+                </div>
+              </div>
+              <div class="regulation-progress-list">
+                <div class="reg-bar-item">
+                  <div class="reg-bar-meta"><span>8 CFR § 214.2(f) (US)</span><span>42%</span></div>
+                  <div class="reg-bar-track">
+                    <div class="reg-bar-fill" style="width: 42%;"></div>
+                  </div>
+                </div>
+                <div class="reg-bar-item">
+                  <div class="reg-bar-meta"><span>UKVI Student Route (GB)</span><span>24%</span></div>
+                  <div class="reg-bar-track">
+                    <div class="reg-bar-fill" style="width: 24%;"></div>
+                  </div>
+                </div>
+                <div class="reg-bar-item">
+                  <div class="reg-bar-meta"><span>IRCC R186(v) (CA)</span><span>18%</span></div>
+                  <div class="reg-bar-track">
+                    <div class="reg-bar-fill" style="width: 18%;"></div>
+                  </div>
+                </div>
+                <div class="reg-bar-item">
+                  <div class="reg-bar-meta"><span>Condition 8105 (AU)</span><span>16%</span></div>
+                  <div class="reg-bar-track">
+                    <div class="reg-bar-fill" style="width: 16%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== DOCUMENT SOURCE INSPECTOR MODAL ==================== -->
+  <div class="modal-overlay" id="docModalOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+          </svg>
+          Official Source Inspector
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="doc-info-grid">
+          <div class="doc-info-item">
+            <span class="doc-info-label">Document Title</span>
+            <span class="doc-info-val" id="modalDocName">8 CFR § 214.2(f)</span>
+          </div>
+          <div class="doc-info-item">
+            <span class="doc-info-label">Page / Section</span>
+            <span class="doc-info-val" id="modalDocPage">Page 14</span>
+          </div>
+          <div class="doc-info-item">
+            <span class="doc-info-label">Verification Status</span>
+            <span class="badge badge-verified" style="width: fit-content;">Cryptographically Verified</span>
+          </div>
+        </div>
+
+        <div class="doc-excerpt-block">
+          <div class="doc-excerpt-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            Statutory Regulatory Text Excerpt
+          </div>
+          <div class="doc-excerpt-text" id="modalDocPassage">
+            Loading official regulatory excerpt...
+          </div>
+        </div>
+
+        <div
+          style="font-size: 0.78rem; color: #64748b; font-family: var(--font-mono); border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+          Integrity Assurance: Grounding checked against official government codification. Zero synthetic extrapolations
+          allowed.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIRST-TIME LANGUAGE SELECTION MODAL ==================== -->
+  <div class="modal-overlay" id="langModalOverlay">
+    <div class="modal-card lang-modal-card">
+      <div class="modal-header">
+        <div class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          Select Your Preferred Language
+        </div>
+        <button class="modal-close-btn" id="langModalCloseBtn">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 18px; line-height: 1.5;">
+          VisAI features native voice commands, queries, and verified speech synthesis in 6 official languages. Select
+          your preferred language:
+        </p>
+
+        <div class="lang-grid">
+          <button type="button" class="lang-select-btn" data-lang="en-IN">
+            <span class="lang-code">EN</span>
+            <span class="lang-title">English</span>
+            <span class="lang-sub">Official U.S. Visa Regulations</span>
+          </button>
+          <button type="button" class="lang-select-btn" data-lang="te-IN">
+            <span class="lang-code">TE</span>
+            <span class="lang-title">తెలుగు</span>
+            <span class="lang-sub">Telugu Voice & Text</span>
+          </button>
+          <button type="button" class="lang-select-btn" data-lang="hi-IN">
+            <span class="lang-code">HI</span>
+            <span class="lang-title">हिन्दी</span>
+            <span class="lang-sub">Hindi Voice & Text</span>
+          </button>
+          <button type="button" class="lang-select-btn" data-lang="ta-IN">
+            <span class="lang-code">TA</span>
+            <span class="lang-title">தமிழ்</span>
+            <span class="lang-sub">Tamil Voice & Text</span>
+          </button>
+          <button type="button" class="lang-select-btn" data-lang="kn-IN">
+            <span class="lang-code">KN</span>
+            <span class="lang-title">ಕನ್ನಡ</span>
+            <span class="lang-sub">Kannada Voice & Text</span>
+          </button>
+          <button type="button" class="lang-select-btn" data-lang="ml-IN">
+            <span class="lang-code">ML</span>
+            <span class="lang-title">മലയാളം</span>
+            <span class="lang-sub">Malayalam Voice & Text</span>
+          </button>
+        </div>
+      </div>
+      <!-- ==================== RECENT CHATS DRAWER ==================== -->
+      <div class="chats-drawer-overlay" id="chatsDrawerOverlay">
+        <div class="chats-drawer">
+          <div class="drawer-header">
+            <div class="drawer-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>Conversation History</span>
+            </div>
+            <button class="drawer-close-btn" id="chatsDrawerCloseBtn" title="Close drawer">&times;</button>
+          </div>
+          <div class="drawer-body" id="recentChatsList">
+            <div style="color:var(--text-muted);font-size:0.8rem;text-align:center;padding:20px;">
+              Loading past conversations...
+            </div>
+          </div>
+          <div style="padding:14px;border-top:1px solid var(--border-subtle);">
+            <button type="button" id="drawerNewChatBtn" class="btn btn-outline-cyan btn-sm"
+              style="width:100%;justify-content:center;">
+              + Start New Chat
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== USER SETTINGS MODAL ==================== -->
+      <div class="modal-overlay" id="settingsModalOverlay">
+        <div class="modal-card" style="max-width: 480px;">
+          <div class="modal-header">
+            <div class="modal-title" style="display: flex; align-items: center; gap: 8px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              User Preferences & Settings
+            </div>
+            <button class="modal-close-btn" id="settingsModalCloseBtn">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="settings-form">
+              <div class="settings-group">
+                <label class="settings-group-label" for="settingsTheme">Visual Theme</label>
+                <select id="settingsTheme" class="settings-select">
+                  <option value="dark">Dark Cyber (Default)</option>
+                  <option value="light">Clean Light</option>
+                  <option value="system">System Preference</option>
+                </select>
+              </div>
+              <div class="settings-group">
+                <label class="settings-group-label" for="settingsDefaultCountry">Default Country Jurisdiction</label>
+                <select id="settingsDefaultCountry" class="settings-select">
+                  <option value="ALL">Auto-Detect / All</option>
+                  <option value="US" selected>United States (USCIS)</option>
+                  <option value="GB">United Kingdom (UKVI)</option>
+                  <option value="CA">Canada (IRCC)</option>
+                  <option value="AU">Australia (Home Affairs)</option>
+                  <option value="DE">Germany (AufenthG)</option>
+                  <option value="NZ">New Zealand (INZ)</option>
+                  <option value="IE">Ireland (ISD)</option>
+                </select>
+              </div>
+              <div class="settings-group">
+                <label class="settings-group-label" for="settingsVoiceRate">Voice Speech Speed</label>
+                <div class="settings-slider-row">
+                  <input type="range" id="settingsVoiceRate" class="settings-slider" min="0.7" max="1.5" step="0.1"
+                    value="1.0">
+                  <span class="settings-slider-val" id="settingsVoiceRateVal">1.0x</span>
+                </div>
+              </div>
+              <div class="settings-group">
+                <label class="settings-group-label" for="settingsVoicePitch">Voice Pitch</label>
+                <div class="settings-slider-row">
+                  <input type="range" id="settingsVoicePitch" class="settings-slider" min="0.8" max="1.4" step="0.1"
+                    value="1.0">
+                  <span class="settings-slider-val" id="settingsVoicePitchVal">1.0</span>
+                </div>
+              </div>
+              <div class="settings-group"
+                style="flex-direction:row;align-items:center;justify-content:space-between;padding-top:8px;">
+                <label class="settings-group-label" for="settingsAutoSpeak" style="margin-bottom:0;">Auto-Speak
+                  Responses</label>
+                <input type="checkbox" id="settingsAutoSpeak"
+                  style="accent-color:var(--accent-cyan);width:18px;height:18px;cursor:pointer;">
+              </div>
+              <button type="button" id="saveSettingsBtn" class="btn btn-primary"
+                style="margin-top:10px;width:100%;justify-content:center;">
+                Save Preferences
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Notification Container -->
+      <div class="toast-container"></div>
+
+      <!-- Scripts -->
+      <script src="js/main.js?v=2.6.0"></script>
+      <script src="js/voiceAgent.js?v=2.6.0"></script>
+      <script src="js/assistant.js?v=2.6.0"></script>
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About VisAI — Evidence-First Visa Compliance</title>
+  <meta name="description"
+    content="Mission, architectural background, and team behind VisAI Agentic Visa Compliance Engine.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script src="js/main.js"></script>
+  <script>
+    (async function () {
+      await window.requireAuth?.('login.html');
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3L5 7.5V14.5C5 21.2 9.7 27.4 16 29C22.3 27.4 27 21.2 27 14.5V7.5L16 3Z" stroke="#00f0ff"
+              stroke-width="2" stroke-linejoin="round" fill="rgba(0, 240, 255, 0.08)" />
+            <circle cx="16" cy="11" r="2.2" fill="#38bdf8" />
+            <circle cx="11" cy="17" r="1.8" fill="#00f0ff" />
+            <circle cx="21" cy="17" r="1.8" fill="#00f0ff" />
+            <path d="M16 11L11 17M16 11L21 17M11 17L16 22M21 17L16 22" stroke="#38bdf8" stroke-width="1.2"
+              stroke-linecap="round" />
+            <path d="M14 16.5L15.5 18L19 14.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">VISAI <span>●</span></div>
+          <div class="brand-subtitle">Agentic Visa Compliance Engine</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="assistant.html" class="nav-link">Assistant</a></li>
+        <li><a href="evidence.html" class="nav-link admin-only-link" hidden>Evidence</a></li>
+        <li><a href="audit.html" class="nav-link admin-only-link" hidden>Audit</a></li>
+        <li><a href="security.html" class="nav-link admin-only-link" hidden>Security</a></li>
+        <li><a href="about.html" class="nav-link active">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="status-pill" title="System Status">
+          <span class="status-dot"></span>
+          <span>System Online</span>
+        </div>
+        <a href="assistant.html" class="btn btn-primary btn-sm">Launch Assistant</a>
+        <button class="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="workspace-page">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="section-header" style="text-align: left; margin-bottom: 40px;">
+        <div class="section-tag">Platform Overview</div>
+        <h1 class="hero-title" style="font-size: 2.8rem; margin-bottom: 12px;">
+          Empowering Trust Through Verification
+        </h1>
+        <p class="section-description" style="max-width: 800px;">
+          VisAI was built to bridge the perilous gap between complex immigration statutes and international students who
+          require definitive, uncompromised answers.
+        </p>
+      </div>
+
+      <!-- About Grid -->
+      <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; margin-bottom: 50px;">
+        <!-- Left Column: Story & Philosophy -->
+        <div class="card">
+          <h3 style="font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-bottom: 16px;">
+            The Core Philosophy: "Verify Before You Trust"
+          </h3>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 18px;">
+            Over 1.5 million international students and scholars navigate the United States educational ecosystem
+            annually. A single clerical error or reliance on inaccurate conversational AI advice regarding work hours,
+            CPT timing, or travel re-entry can irrevocably terminate legal immigration status.
+          </p>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 18px;">
+            Conventional Large Language Models are probabilistic generators optimized for fluent conversation, not
+            statutory compliance. They freely synthesize believable yet fictitious regulations. VisAI inverts this
+            dynamic: <strong>unless an official government source explicitly supports an assertion, the system refuses
+              to release it.</strong>
+          </p>
+
+          <div
+            style="background: rgba(0, 240, 255, 0.05); border-left: 3px solid var(--accent-cyan); padding: 14px 18px; border-radius: 4px; margin-top: 24px;">
+            <p style="font-size: 0.9rem; color: #e2e8f0; font-style: italic;">
+              "In compliance, a refusal to guess is infinitely more valuable than an eloquent fabrication."
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Architecture Specifications -->
+        <div class="card card-glowing">
+          <h3 style="font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 16px;">
+            Technical Specifications
+          </h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 0.9rem;">
+            <li
+              style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">Frontend Engine:</span>
+              <span style="font-weight: 600; color: #ffffff;">HTML5, CSS3, Vanilla JS</span>
+            </li>
+            <li
+              style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">Backend Architecture:</span>
+              <span style="font-weight: 600; color: #ffffff;">Node.js & Express REST</span>
+            </li>
+            <li
+              style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">Database Layer:</span>
+              <span style="font-weight: 600; color: #ffffff;">MongoDB / Atlas Mongoose</span>
+            </li>
+            <li
+              style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">Verification Framework:</span>
+              <span style="font-weight: 600; color: var(--accent-cyan);">Dual-Agent Multi-Stage</span>
+            </li>
+            <li
+              style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">Integrity Hashing:</span>
+              <span style="font-family: var(--font-mono); color: #34d399;">SHA-256 Digest</span>
+            </li>
+            <li
+              style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+              <span style="color: var(--text-muted);">Corpus Grounding:</span>
+              <span style="font-weight: 600; color: #ffffff;">8 CFR § 214.2 & SEVP Manuals</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Legal / Safety Notice Card -->
+      <div class="legal-notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+        <div class="legal-notice-content">
+          <h4>Legal & Regulatory Safety Notice</h4>
+          <p>
+            VisAI provides information based on its available source documents and is not a substitute for advice from a
+            qualified immigration attorney or official immigration authority. Important immigration decisions should be
+            verified with authoritative sources.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-title">VISAI <span>●</span></div>
+          <div class="footer-tagline">Verify Before You Trust.</div>
+          <p class="footer-supporting">
+            Evidence-first AI for visa compliance.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul class="footer-links">
+            <li><a href="assistant.html">Assistant</a></li>
+            <li><a class="admin-only-link" href="evidence.html" hidden>Evidence Library</a></li>
+            <li><a class="admin-only-link" href="audit.html" hidden>Audit Dashboard</a></li>
+            <li><a class="admin-only-link" href="security.html" hidden>Security</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Technology</h4>
+          <ul class="footer-links">
+            <li><a href="#">HTML5</a></li>
+            <li><a href="#">CSS3</a></li>
+            <li><a href="#">JavaScript</a></li>
+            <li><a href="#">Node.js & Express</a></li>
+            <li><a href="#">MongoDB</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a class="admin-only-link" href="security.html" hidden>Audit Matrix</a></li>
+            <li><a class="admin-only-link" href="evidence.html" hidden>Official Corpus</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 VisAI — Agentic Visa Compliance Engine. All rights reserved.</div>
+        <div>● System Online</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

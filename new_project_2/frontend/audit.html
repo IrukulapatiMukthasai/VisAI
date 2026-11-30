@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisAI Audit — Enterprise Compliance & Analytics</title>
+  <meta name="description"
+    content="Real-time compliance analytics, verification telemetry, blocked query logs, and dual-agent performance audit.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+  <script src="js/main.js"></script>
+  <style>html.admin-page-pending body { visibility: hidden; }</style>
+  <script>
+    document.documentElement.classList.add('admin-page-pending');
+  </script>
+  <script>
+    window.adminPageAccess = window.requireAdmin();
+  </script>
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand">
+        <div class="brand-logo-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 3L5 7.5V14.5C5 21.2 9.7 27.4 16 29C22.3 27.4 27 21.2 27 14.5V7.5L16 3Z" stroke="#00f0ff"
+              stroke-width="2" stroke-linejoin="round" fill="rgba(0, 240, 255, 0.08)" />
+            <circle cx="16" cy="11" r="2.2" fill="#38bdf8" />
+            <circle cx="11" cy="17" r="1.8" fill="#00f0ff" />
+            <circle cx="21" cy="17" r="1.8" fill="#00f0ff" />
+            <path d="M16 11L11 17M16 11L21 17M11 17L16 22M21 17L16 22" stroke="#38bdf8" stroke-width="1.2"
+              stroke-linecap="round" />
+            <path d="M14 16.5L15.5 18L19 14.5" stroke="#10b981" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">VISAI <span>●</span></div>
+          <div class="brand-subtitle">Agentic Visa Compliance Engine</div>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="assistant.html" class="nav-link">Assistant</a></li>
+        <li><a href="evidence.html" class="nav-link admin-only-link" hidden>Evidence</a></li>
+        <li><a href="audit.html" class="nav-link admin-only-link active" hidden>Audit</a></li>
+        <li><a href="security.html" class="nav-link admin-only-link" hidden>Security</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="status-pill" title="System Status">
+          <span class="status-dot"></span>
+          <span>System Online</span>
+        </div>
+        <a href="assistant.html" class="btn btn-primary btn-sm">Launch Assistant</a>
+        <button class="hamburger" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN AUDIT DASHBOARD ==================== -->
+  <main class="workspace-page">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="workspace-header">
+        <div class="workspace-title-group">
+          <h1>
+            AUDIT DASHBOARD
+            <span class="badge badge-cyan" style="font-size: 0.75rem; vertical-align: middle;">Live Telemetry</span>
+          </h1>
+          <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 6px;">
+            Dual-agent verification logs, failure interception metrics, and cryptographic citation traceability.
+          </p>
+        </div>
+
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary btn-sm" id="exportAuditBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Export Compliance Audit Trail
+          </button>
+          <a href="assistant.html" class="btn btn-primary btn-sm">
+            Live Query Console
+          </a>
+        </div>
+      </div>
+
+      <!-- ==================== STATS CARDS (4 METRICS) ==================== -->
+      <div class="stats-grid-4">
+        <!-- Metric 1: Total Queries -->
+        <div class="stat-card">
+          <div class="stat-label-row">
+            <span class="stat-label">TOTAL QUERIES</span>
+            <span class="badge badge-cyan" style="font-size: 0.65rem;">Demo Data</span>
+          </div>
+          <div class="stat-num" id="statTotalQueries">128</div>
+          <div class="stat-desc">Processed through Dual-Agent Engine</div>
+        </div>
+
+        <!-- Metric 2: Verified -->
+        <div class="stat-card" style="border-color: rgba(16, 185, 129, 0.3);">
+          <div class="stat-label-row">
+            <span class="stat-label" style="color: #34d399;">VERIFIED</span>
+            <span class="badge badge-verified" style="font-size: 0.65rem;">81.25%</span>
+          </div>
+          <div class="stat-num" style="color: #34d399;" id="statVerified">104</div>
+          <div class="stat-desc">Cryptographically backed by official sources</div>
+        </div>
+
+        <!-- Metric 3: Blocked -->
+        <div class="stat-card" style="border-color: rgba(239, 68, 68, 0.3);">
+          <div class="stat-label-row">
+            <span class="stat-label" style="color: #f87171;">BLOCKED</span>
+            <span class="badge badge-blocked" style="font-size: 0.65rem;">13.28%</span>
+          </div>
+          <div class="stat-num" style="color: #f87171;" id="statBlocked">17</div>
+          <div class="stat-desc">Blocked by Agent 2 (Fail-Safe Interception)</div>
+        </div>
+
+        <!-- Metric 4: Review Required -->
+        <div class="stat-card" style="border-color: rgba(245, 158, 11, 0.3);">
+          <div class="stat-label-row">
+            <span class="stat-label" style="color: #fbbf24;">REVIEW REQUIRED</span>
+            <span class="badge badge-warning" style="font-size: 0.65rem;">5.47%</span>
+          </div>
+          <div class="stat-num" style="color: #fbbf24;" id="statReview">7</div>
+          <div class="stat-desc">DSO discretionary clarification needed</div>
+        </div>
+      </div>
+
+      <!-- ==================== CHARTS GRID (CANVAS CHARTS) ==================== -->
+      <div class="charts-grid-2">
+        <!-- Chart 1: Queries Over Time (Smooth Area Chart) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Verification Activity Over Time</div>
+            <div style="display: flex; gap: 14px; font-size: 0.78rem;">
+              <span style="display: flex; align-items: center; gap: 6px;">
+                <span style="width: 10px; height: 10px; background: #00f0ff; border-radius: 2px;"></span>
+                Verified Queries
+              </span>
+              <span style="display: flex; align-items: center; gap: 6px;">
+                <span style="width: 10px; height: 10px; background: #ef4444; border-radius: 2px;"></span>
+                Blocked Interceptions
+              </span>
+            </div>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="queriesTimeCanvas"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Outcomes Donut Chart -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Verification Status Distribution</div>
+            <span class="badge badge-cyan">Integrity Check</span>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="outcomesDonutCanvas"></canvas>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 16px; margin-top: 10px; font-size: 0.75rem;">
+            <span style="display: flex; align-items: center; gap: 6px;"><span
+                style="width: 8px; height: 8px; background: #10b981; border-radius: 50%;"></span>Verified</span>
+            <span style="display: flex; align-items: center; gap: 6px;"><span
+                style="width: 8px; height: 8px; background: #ef4444; border-radius: 50%;"></span>Blocked</span>
+            <span style="display: flex; align-items: center; gap: 6px;"><span
+                style="width: 8px; height: 8px; background: #f59e0b; border-radius: 50%;"></span>Review Req.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Stages Latency Breakdown -->
+      <div class="card" style="margin-bottom: 30px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+          <h3 style="font-size: 1.05rem; font-weight: 700; color: #ffffff;">
+            Agent Processing Stages & Telemetry Latency
+          </h3>
+          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #34d399;">
+            Avg Pipeline: 412 ms
+          </span>
+        </div>
+        <div id="latencyStagesContainer">
+          <!-- Populated by audit.js -->
+        </div>
+      </div>
+
+      <!-- ==================== AUDIT LOGS TABLE ==================== -->
+      <div class="data-table-card">
+        <div class="table-header-bar">
+          <div style="font-weight: 700; font-size: 0.95rem; color: var(--text-primary);">
+            Live Compliance Audit Events Stream
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <input type="text" class="table-search-input" id="auditLogSearch" placeholder="Search audit trail...">
+            <select id="auditStatusFilter"
+              style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border-card); border-radius: var(--radius-sm); padding: 7px 12px; font-size: 0.82rem; color: var(--text-primary); outline: none;">
+              <option value="all">All Outcomes</option>
+              <option value="success">Success / Verified</option>
+              <option value="failed">Failed / Blocked</option>
+              <option value="warning">Warning / Flagged</option>
+            </select>
+          </div>
+        </div>
+
+        <table class="compliance-table">
+          <thead>
+            <tr>
+              <th>Query ID</th>
+              <th>Time</th>
+              <th>Pipeline Stage</th>
+              <th>Status</th>
+              <th>Audit Log Message</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody">
+            <!-- Populated dynamically by audit.js -->
+            <tr>
+              <td colspan="5" style="text-align: center; padding: 24px; color: #64748b;">
+                Loading audit events...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/audit.js"></script>
+</body>
+
+</html>
